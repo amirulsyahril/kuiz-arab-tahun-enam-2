@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latih Tubi Bahasa Arab Tahun 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%); /* DIUBAH: Gradient ungu ceria */
+        }
+        [dir="rtl"] { direction: rtl; }
+        /* Gaya untuk Tab */
+        .tab-btn { transition: all 0.3s ease; }
+        .tab-btn.active {
+            border-color: #3b82f6; /* blue-500 */
+            background-color: #eff6ff; /* blue-50 */
+            color: #2563eb; /* blue-600 */
+        }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        /* --- Gaya Flashcard --- */
+        .flashcard-scene {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flashcard {
+            width: 100%;
+            height: 150px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        .flashcard.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            border: 2px solid #e5e7eb;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .flashcard-front {
+            background-color: #fff;
+            color: #1f2937;
+        }
+        .flashcard-back {
+            background-color: #f3f4f6;
+            color: #374151;
+            transform: rotateY(180deg);
+        }
+
+        /* --- Gaya Permainan Padanan (Memory Game) --- */
+        .memory-card {
+            background-color: #fff;
+            border: 2px solid #cbd5e1;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .memory-card .card-content { visibility: hidden; }
+        .memory-card.flipped, .memory-card.matched {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .memory-card.flipped .card-content, .memory-card.matched .card-content {
+            visibility: visible;
+        }
+        .memory-card.matched {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+            cursor: not-allowed;
+        }
+        
+        /* --- Gaya Drag & Drop --- */
+        .word-item { cursor: grab; }
+        .word-item:active { cursor: grabbing; }
+        .drop-zone.hovered {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+        .drop-zone.correct { background-color: #dcfce7; border-color: #22c55e; }
+        .drop-zone.incorrect { background-color: #fee2e2; border-color: #ef4444; }
+
+    </style>
+</head>
+<body class="min-h-screen"> <!-- DIUBAH: 'bg-gray-100' dibuang -->
+
+    <!-- Kontena Utama -->
+    <div class="container max-w-7xl mx-auto p-4 md:p-8">
+        
+        <!-- Tajuk Utama -->
+        <header class="text-center bg-white p-6 rounded-xl shadow-lg mb-8">
+            <h1 class="text-3xl md:text-5xl font-bold text-blue-700">مَوْقِعُ اللُّغَةِ العَرَبِيَّةِ</h1>
+            <p class="text-xl md:text-2xl text-gray-600 mt-2">Laman Interaktif Bahasa Arab Tahun 6</p>
+        </header>
+
+        <!-- Navigasi Tab Utama -->
+        <nav class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
+            <button class="tab-btn active text-sm md:text-base font-semibold py-3 px-5 bg-white rounded-lg shadow-sm border-2 border-transparent" data-target="unit1">Unit 1: Kebersihan</button>
+            <button class="tab-btn text-sm md:text-base font-semibold py-3 px-5 bg-white rounded-lg shadow-sm border-2 border-transparent" data-target="unit2">Unit 2: Pekerjaan</button>
+            <button class="tab-btn text-sm md:text-base font-semibold py-3 px-5 bg-white rounded-lg shadow-sm border-2 border-transparent" data-target="unit3">Unit 3: Kenderaan</button>
+            <button class="tab-btn text-sm md:text-base font-semibold py-3 px-5 bg-white rounded-lg shadow-sm border-2 border-transparent" data-target="unit4">Unit 4: Kenegaraan</button>
+            
+            <!-- DIUBAH: Kedudukan ditukar -->
+            <button class="tab-btn text-sm md:text-base font-semibold py-3 px-5 bg-green-600 text-white rounded-lg shadow-sm border-2 border-transparent hover:bg-green-700" data-target="kuiz">Ujian Akhir</button>
+            <button class="tab-btn text-sm md:text-base font-semibold py-3 px-5 bg-yellow-500 text-white rounded-lg shadow-sm border-2 border-transparent hover:bg-yellow-600" data-target="scoreboard">Papan Markah</button>
+        </nav>
+
+        <!-- Kandungan Seksyen -->
+        <main id="content-container">
+            <!-- Unit 1: Kebersihan -->
+            <section id="unit1" class="content-section active bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center text-blue-800" dir="rtl">الوحدة الأولى : حياتنا أجمل بالنظافة</h2>
+                <div class="border-t border-gray-200 mt-4 pt-4" data-unit-content="unit1">
+                    <!-- Navigasi Sub-Tab (Flashcard, Latih Tubi) -->
+                    <!-- Dihasilkan oleh JS -->
+                </div>
+            </section>
+            
+            <!-- PEMBETULAN: TAMBAH SEKSYEN UNTUK UNIT 2, 3, DAN 4 -->
+            <!-- Unit 2: Pekerjaan -->
+            <section id="unit2" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center text-blue-800" dir="rtl">الوحدة الثانية : الشباب أمل الأمة</h2>
+                <div class="border-t border-gray-200 mt-4 pt-4" data-unit-content="unit2">
+                    <!-- Dihasilkan oleh JS -->
+                </div>
+            </section>
+
+            <!-- Unit 3: Kenderaan -->
+            <section id="unit3" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center text-blue-800" dir="rtl">الوحدة الثالثة : رحلة سعيدة</h2>
+                <div class="border-t border-gray-200 mt-4 pt-4" data-unit-content="unit3">
+                    <!-- Dihasilkan oleh JS -->
+                </div>
+            </section>
+
+            <!-- Unit 4: Kenegaraan -->
+            <section id="unit4" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center text-blue-800" dir="rtl">الوحدة الرابعة : فدائي يا وطني</h2>
+                <div class="border-t border-gray-200 mt-4 pt-4" data-unit-content="unit4">
+                    <!-- Dihasilkan oleh JS -->
+                </div>
+            </section>
+            <!-- TAMAT PEMBETULAN -->
+
+
+            <!-- DIUBAH: Kedudukan ditukar -->
+            <!-- Ujian Akhir -->
+            <section id="kuiz" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center text-green-700">Ujian Pengukuhan</h2>
+                <div id="quiz-content" class="border-t border-gray-200 mt-4 pt-4">
+                    <!-- Dihasilkan oleh JS -->
+                </div>
+            </section>
+
+            <!-- Papan Markah -->
+            <section id="scoreboard" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center text-yellow-700">Papan Markah (Scoreboard)</h2>
+                <div id="scoreboard-content" class="border-t border-gray-200 mt-4 pt-4 text-center">
+                    <button id="load-scores-btn" class="bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700">
+                        Papar Markah Terkini
+                    </button>
+                    <div id="scoreboard-loading" class="hidden mt-4 text-gray-600">
+                        <svg class="animate-spin h-5 w-5 text-blue-500 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <p>Memuatkan data dari Google Sheet...</p>
+                    </div>
+                    <div id="scoreboard-error" class="hidden mt-4 text-red-600"></div>
+                    <div id="scoreboard-table-container" class="hidden mt-6 overflow-x-auto">
+                        <!-- Jadual akan dimuatkan di sini oleh JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ujian Akhir -->
+            <section id="kuiz" class="content-section bg-white p-6 rounded-xl shadow-lg">
+                <h2 class="text-2xl font-bold text-center text-green-700">Ujian Pengukuhan</h2>
+                <div id="quiz-content" class="border-t border-gray-200 mt-4 pt-4">
+                    <!-- Dihasilkan oleh JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- (1) DATA UTAMA ---
+        // (Semua perkataan & terjemahan berdasarkan screenshot)
+        const allData = {
+            unit1: {
+                title: "الوحدة الأولى : حياتنا أجمل بالنظافة",
+                words: [
+                    { ar: "صَابُونٌ", ms: "Sabun", img: "soap bar" },
+                    { ar: "مِنْدِيلٌ", ms: "Sapu tangan", img: "handkerchief" },
+                    { ar: "مِنْشَفَةٌ", ms: "Tuala", img: "towel" },
+                    { ar: "مِقْلَمَةُ الأَظَافِرِ", ms: "Pengetip kuku", img: "nail clipper" },
+                    { ar: "سَلَّةُ المُهْمَلَاتِ", ms: "Bakul sampah", img: "waste basket" },
+                    { ar: "دَلْوٌ", ms: "Baldi", img: "bucket" },
+                    { ar: "مَغْسَلَةٌ", ms: "Singki", img: "kitchen sink" },
+                    { ar: "شَامْبُوٌ", ms: "Syampu", img: "shampoo bottle" },
+                    { ar: "فُرْشَاةُ الأَسْنَانِ", ms: "Berus gigi", img: "toothbrush" },
+                    { ar: "مَعْجُونُ الأَسْنَانِ", ms: "Ubat gigi", img: "toothpaste" },
+                    { ar: "مِشْطٌ", ms: "Sikat", img: "comb" },
+                    { ar: "مِرْآةٌ", ms: "Cermin muka", img: "mirror" }
+                ]
+            },
+            unit2: {
+                title: "الوحدة الثانية : الشباب أمل الأمة",
+                words: [
+                    { ar: "مُحَاضِرٌ", ms: "Pensyarah", img: "lecturer" },
+                    { ar: "طَبِيبٌ", ms: "Doktor", img: "doctor" },
+                    { ar: "تَاجِرٌ", ms: "Peniaga", img: "shopkeeper" },
+                    { ar: "مُهَنْدِسٌ", ms: "Jurutera", img: "engineer" },
+                    { ar: "مُحَامٍ", ms: "Peguam", img: "lawyer" },
+                    { ar: "صَيَّادٌ", ms: "Nelayan", img: "fisherman" },
+                    { ar: "مُحَاسِبٌ", ms: "Akauntan", img: "accountant" },
+                    { ar: "رَسَّامٌ", ms: "Pelukis", img: "artist painter" },
+                    { ar: "صَحَفِيٌّ", ms: "Wartawan", img: "journalist" },
+                    { ar: "مُمَرِّضَةٌ", ms: "Jururawat", img: "nurse" },
+                    { ar: "مُضِيفَةٌ", ms: "Pramugari", img: "flight attendant" },
+                    { ar: "خَيَّاطٌ", ms: "Tukang jahit", img: "tailor" },
+                    { ar: "شُرْطِيٌّ", ms: "Polis", img: "police officer" },
+                    { ar: "إِطْفَائِيٌّ", ms: "Ahli bomba", img: "firefighter" },
+                    { ar: "جُنْدِيٌّ", ms: "Askar", img: "soldier" },
+                    { ar: "طَيَّارٌ", ms: "Juruterbang", img: "pilot" },
+                    { ar: "طَبَّاخٌ", ms: "Tukang masak", img: "chef" },
+                    { ar: "فَلَّاحٌ", ms: "Petani", img: "farmer" }
+                ]
+            },
+            unit3: {
+                title: "الوحدة الثالثة : رحلة سعيدة",
+                words: [
+                    { ar: "سَفِينَةٌ", ms: "Kapal", img: "ship" },
+                    { ar: "سَيَّارَةٌ", ms: "Kereta", img: "car" },
+                    { ar: "حَافِلَةٌ", ms: "Bas", img: "bus" },
+                    { ar: "قَارِبٌ", ms: "Sampan/bot", img: "boat" },
+                    { ar: "سَيَّارَةُ أُجْرَةٍ", ms: "Teksi", img: "taxi" },
+                    { ar: "دَرَّاجَةٌ", ms: "Basikal", img: "bicycle" },
+                    { ar: "قِطَارٌ", ms: "Kereta api", img: "train" },
+                    { ar: "شَاحِنَةٌ", ms: "Lori", img: "truck" },
+                    { ar: "دَرَّاجَةٌ نَارِيَّةٌ", ms: "Motosikal", img: "motorcycle" },
+                    { ar: "مِرْوَحِيَّةٌ", ms: "Helikopter", img: "helicopter" },
+                    { ar: "طَائِرَةٌ", ms: "Kapal terbang", img: "airplane" }
+                ]
+            },
+            unit4: {
+                title: "الوحدة الرابعة : فدائي يا وطني",
+                words: [
+                    { ar: "صِينِيٌّ", ms: "Orang Cina", img: "chinese person" },
+                    { ar: "هِنْدِيٌّ", ms: "Orang India", img: "indian person" },
+                    { ar: "مُوَاطِنٌ أَصْلِيٌّ", ms: "Orang asli", img: "indigenous person" },
+                    { ar: "وِلَايَةٌ", ms: "Negeri", img: "Malaysia map states" },
+                    { ar: "عَلَمٌ", ms: "Bendera", img: "Malaysia flag" },
+                    { ar: "مَالِيزِيٌّ", ms: "Warganegara Malaysia", img: "Malaysian citizen" },
+                    { ar: "مَلَايَوِيٌّ", ms: "Orang Melayu", img: "malay person" },
+                    { ar: "مَلِكٌ", ms: "Raja", img: "King of Malaysia" },
+                    { ar: "رَئِيسُ الوُزَرَاءِ", ms: "Perdana Menteri", img: "Prime Minister of Malaysia" },
+                    { ar: "مَبَادِئُ الدَّوْلَةِ", ms: "Rukun Negara", img: "Rukun Negara chart" },
+                    { ar: "النَّشِيدُ الوَطَنِيُّ", ms: "Lagu Kebangsaan", img: "Negaraku lyrics" },
+                    { ar: "عَاصِمَةٌ", ms: "Ibu negara", img: "Kuala Lumpur skyline" }
+                ]
+            }
+        };
+
+        // --- (2) TETAPAN UNTUK GOOGLE SHEETS ---
+        // PENTING: Anda perlu gantikan "YOUR_WEB_APP_URL" dengan URL anda sendiri dari Panduan.
+        const GOOGLE_SHEET_WEB_APP_URL = "YOUR_WEB_APP_URL_GOES_HERE";
+
+        // Fungsi untuk rawak (shuffle) tatasusunan
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // --- (3) FUNGSI UNTUK BINA NAVIGASI & KANDUNGAN UNIT ---
+        function buildUnitContent(unitId) {
+            const container = document.querySelector(`[data-unit-content="${unitId}"]`);
+            container.innerHTML = `
+                <nav class="flex justify-center gap-2 mb-6">
+                    <button class="sub-tab-btn text-blue-600 font-semibold py-2 px-4 rounded-md" data-unit="${unitId}" data-activity="notes">Nota Kalimah</button>
+                    <button class="sub-tab-btn text-gray-600 font-semibold py-2 px-4 rounded-md" data-unit="${unitId}" data-activity="game">Latih Tubi</button>
+                </nav>
+                <div class="activity-content-container">
+                    <!-- Kandungan aktiviti akan dimuatkan di sini -->
+                </div>
+            `;
+
+            // Tambah event listener untuk sub-tab
+            container.querySelectorAll('.sub-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Kemaskini gaya butang aktif
+                    container.querySelectorAll('.sub-tab-btn').forEach(b => {
+                        b.classList.remove('text-blue-600', 'bg-blue-50');
+                        b.classList.add('text-gray-600');
+                    });
+                    btn.classList.add('text-blue-600', 'bg-blue-50');
+                    btn.classList.remove('text-gray-600');
+                    
+                    // Papar aktiviti yang dipilih
+                    loadActivity(unitId, btn.dataset.activity);
+                });
+            });
+
+            // Muat "Nota Kalimah" secara lalai
+            container.querySelector('[data-activity="notes"]').click();
+        }
+
+        // Fungsi untuk muat aktiviti (Flashcard / Latih Tubi)
+        function loadActivity(unitId, activity) {
+            const container = document.querySelector(`#${unitId} .activity-content-container`);
+            const words = allData[unitId].words;
+            
+            if (activity === 'notes') {
+                container.innerHTML = '<h3 class="text-xl font-semibold text-center mb-4">Nota Kalimah (الكلمة والترجمة)</h3>';
+                const table = document.createElement('table');
+                table.className = 'w-full max-w-3xl mx-auto border-collapse border border-gray-300 shadow-sm rounded-lg overflow-hidden';
+                
+                table.innerHTML = `
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="border border-gray-300 p-3 text-left text-sm font-semibold text-gray-600">Bil.</th>
+                            <th class="border border-gray-300 p-3 text-right font-semibold text-gray-600" dir="rtl">الكلمة (Perkataan)</th>
+                            <th class="border border-gray-300 p-3 text-left font-semibold text-gray-600">Terjemahan (Melayu)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                `;
+                
+                const tableBody = table.querySelector('tbody');
+                words.forEach((word, index) => {
+                    tableBody.innerHTML += `
+                        <tr class="bg-white hover:bg-gray-50">
+                            <td class="border-b border-gray-200 p-3 w-16 text-center text-gray-700">${index + 1}</td>
+                            <td class="border-b border-gray-200 p-3 text-right text-2xl font-bold text-blue-900" dir="rtl">${word.ar}</td>
+                            <td class="border-b border-gray-200 p-3 text-lg text-gray-800">${word.ms}</td>
+                        </tr>
+                    `;
+                });
+                container.appendChild(table);
+
+            } else if (activity === 'game') {
+                // Panggil fungsi permainan yang berbeza untuk setiap unit
+                switch(unitId) {
+                    case 'unit1':
+                        buildMemoryGame(container, words); // Unit 1: Memory Match
+                        break;
+                    case 'unit2':
+                        buildDragDropGame(container, words); // Unit 2: Drag & Drop
+                        break;
+                    case 'unit3':
+                        buildWordScrambleGame(container, words); // Unit 3: Susun Huruf (BARU)
+                        break;
+                    case 'unit4':
+                        buildMCQGame(container, words); // Unit 4: Multiple Choice
+                        break;
+                }
+            }
+        }
+
+        // PERMAINAN 1: Memory Match (Unit 1: Kebersihan) - FUNGSI DITAMBAH SEMULA
+        function buildMemoryGame(container, words) {
+            container.innerHTML = '<h3 class="text-xl font-semibold text-center mb-4">Latih Tubi: Padanan Memori</h3>';
+            const gameArea = document.createElement('div');
+            gameArea.className = 'grid grid-cols-4 gap-3 max-w-lg mx-auto';
+            
+            // Hadkan kepada 6 pasang (12 kad)
+            const gameWords = shuffleArray([...words]).slice(0, 6);
+            let cards = [];
+            gameWords.forEach(word => {
+                cards.push({ type: 'ar', content: word.ar, pair: word.ar });
+                cards.push({ type: 'ms', content: word.ms, pair: word.ar });
+            });
+            
+            shuffleArray(cards);
+            
+            cards.forEach(card => {
+                gameArea.innerHTML += `
+                    <div class="memory-card h-28 rounded-lg flex items-center justify-center p-2 shadow" data-pair="${card.pair}">
+                        <span class="card-content ${card.type === 'ar' ? 'text-xl font-bold text-right' : 'text-base text-center'}" ${card.type === 'ar' ? 'dir="rtl"' : ''}>
+                            ${card.content}
+                        </span>
+                    </div>
+                `;
+            });
+            container.appendChild(gameArea);
+
+            let firstCard = null, secondCard = null;
+            let lockBoard = false;
+
+            gameArea.querySelectorAll('.memory-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    if (lockBoard || card.classList.contains('matched') || card === firstCard) return;
+
+                    card.classList.add('flipped');
+
+                    if (!firstCard) {
+                        firstCard = card;
+                        return;
+                    }
+
+                    secondCard = card;
+                    lockBoard = true;
+
+                    // Semak padanan
+                    if (firstCard.dataset.pair === secondCard.dataset.pair) {
+                        // Padan
+                        firstCard.classList.add('matched');
+                        secondCard.classList.add('matched');
+                        resetBoard();
+                    } else {
+                        // Tak padan
+                        setTimeout(() => {
+                            firstCard.classList.remove('flipped');
+                            secondCard.classList.remove('flipped');
+                            resetBoard();
+                        }, 1000);
+                    }
+                });
+            });
+
+            function resetBoard() {
+                [firstCard, secondCard, lockBoard] = [null, null, false];
+            }
+        }
+
+        // PERMAINAN 2: Drag & Drop (Unit 2: Pekerjaan) - FUNGSI DITAMBAH SEMULA
+        function buildDragDropGame(container, words) {
+            container.innerHTML = '<h3 class="text-xl font-semibold text-center mb-4">Latih Tubi: Seret dan Padan</h3>';
+            
+            const gameWords = shuffleArray([...words]).slice(0, 5); // Ambil 5 perkataan
+            
+            const wordBank = document.createElement('div');
+            wordBank.className = 'flex flex-wrap justify-center gap-3 p-4 bg-gray-100 rounded-lg mb-6'
+            wordBank.dir = 'rtl';
+
+            const dropArea = document.createElement('div');
+            dropArea.className = 'space-y-4 max-w-lg mx-auto';
+
+            // Isikan bank perkataan (secara rawak)
+            shuffleArray([...gameWords]).forEach(word => {
+                wordBank.innerHTML += `
+                    <div class="word-item p-3 bg-white rounded-lg shadow font-bold text-xl text-blue-800 border-2 border-gray-200" draggable="true" data-word="${word.ar}">
+                        ${word.ar}
+                    </div>
+                `;
+            });
+
+            // Isikan kawasan padanan
+            gameWords.forEach(word => {
+                dropArea.innerHTML += `
+                    <div class="flex items-center gap-3 bg-white p-2 rounded-lg shadow-sm">
+                        <img src="https://placehold.co/200x100/e2e8f0/64748b?text=${word.ms}&font=sans" alt="${word.ms}" class="h-16 w-32 object-contain rounded-md">
+                        <div class="drop-zone flex-1 h-16 border-2 border-dashed border-gray-300 rounded-lg" data-match="${word.ar}"></div>
+                    </div>
+                `;
+            });
+
+            container.appendChild(wordBank);
+            container.appendChild(dropArea);
+
+            // Logik Drag & Drop
+            let draggedItem = null;
+            wordBank.addEventListener('dragstart', (e) => {
+                if (e.target.classList.contains('word-item')) {
+                    draggedItem = e.target;
+                    setTimeout(() => e.target.style.display = 'none', 0);
+                }
+            });
+            wordBank.addEventListener('dragend', (e) => {
+                if (draggedItem) {
+                    setTimeout(() => {
+                        draggedItem.style.display = 'block';
+                        draggedItem = null;
+                    }, 0);
+                }
+            });
+
+            dropArea.addEventListener('dragover', (e) => e.preventDefault());
+            dropArea.addEventListener('dragenter', (e) => {
+                if (e.target.classList.contains('drop-zone') && !e.target.hasChildNodes()) {
+                    e.target.classList.add('hovered');
+                }
+            });
+            dropArea.addEventListener('dragleave', (e) => {
+                if (e.target.classList.contains('drop-zone')) {
+                    e.target.classList.remove('hovered');
+                }
+            });
+            dropArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                if (e.target.classList.contains('drop-zone') && !e.target.hasChildNodes()) {
+                    e.target.classList.remove('hovered');
+                    const droppedWord = draggedItem.dataset.word;
+                    const matchWord = e.target.dataset.match;
+                    
+                    if (droppedWord === matchWord) {
+                        e.target.appendChild(draggedItem);
+                        e.target.classList.add('correct');
+                        draggedItem.draggable = false;
+                        draggedItem = null;
+                    } else {
+                        e.target.classList.add('incorrect');
+                        setTimeout(() => e.target.classList.remove('incorrect'), 500);
+                    }
+                }
+            });
+        }
+
+        // PERMAINAN 3: Susun Huruf (Unit 3: Kenderaan)
+        function buildWordScrambleGame(container, words) {
+            container.innerHTML = '<h3 class="text-xl font-semibold text-center mb-4">Latih Tubi: Susun Huruf</h3>';
+            const gameArea = document.createElement('div');
+            gameArea.className = 'space-y-6 max-w-lg mx-auto';
+            
+            // Tapis perkataan yang ada jarak (cth: "سيارة أجرة") untuk mudahkan permainan
+            const simpleWords = words.filter(w => !w.ar.includes(' '));
+            const gameWords = shuffleArray([...simpleWords]).slice(0, 5); // Ambil 5 perkataan
+            
+            gameWords.forEach((word) => {
+                const card = document.createElement('div');
+                card.className = 'scramble-card p-4 border rounded-lg bg-white';
+                
+                // BARU: Buang harakat (baris) dari perkataan sebelum dipecahkan
+                const cleanWord = word.ar.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+                
+                const letters = shuffleArray(cleanWord.split('')); // DIUBAH: guna cleanWord
+                let letterBankHtml = '<div class="letter-bank flex flex-wrap-reverse justify-center gap-2 mb-3" dir="rtl">';
+                letters.forEach((letter) => {
+                    letterBankHtml += `<button class="letter-btn bg-blue-100 text-blue-800 font-bold p-3 rounded-md w-12 h-12 text-xl hover:bg-blue-200">${letter}</button>`;
+                });
+                letterBankHtml += '</div>';
+
+                card.innerHTML = `
+                    <img src="https://placehold.co/300x150/e2e8f0/64748b?text=${word.ms}&font=sans" alt="${word.ms}" class="w-full h-40 object-contain rounded-md mb-4">
+                    <p class="text-center text-lg mb-2">Susun huruf untuk perkataan: <strong>${word.ms}</strong></p>
+                    
+                    <div class="answer-zone w-full p-3 border-2 border-gray-300 rounded-md h-20 bg-gray-50 text-right text-3xl font-bold" dir="rtl" data-answer="${cleanWord}"></div>
+                    
+                    ${letterBankHtml}
+                    
+                    <button class="clear-btn bg-gray-400 text-white p-2 rounded-md w-full mt-2 hover:bg-gray-500">Kosongkan</button>
+                    <div class="result-feedback text-center mt-2"></div>
+                `;
+                gameArea.appendChild(card);
+            });
+            container.appendChild(gameArea);
+
+            // Tambah Event Listeners untuk permainan baru
+            gameArea.querySelectorAll('.scramble-card').forEach(card => {
+                const letterBank = card.querySelector('.letter-bank');
+                const answerZone = card.querySelector('.answer-zone');
+                const feedbackEl = card.querySelector('.result-feedback');
+                const clearBtn = card.querySelector('.clear-btn');
+                const answer = answerZone.dataset.answer;
+
+                // Klik huruf di bank -> pindah ke jawapan
+                letterBank.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('letter-btn') && !e.target.disabled) {
+                        const letter = e.target.textContent;
+                        answerZone.textContent += letter;
+                        e.target.disabled = true;
+                        e.target.style.opacity = '0.3';
+                        checkAnswer();
+                    }
+                });
+                
+                // Klik butang "Kosongkan"
+                clearBtn.addEventListener('click', () => {
+                    answerZone.textContent = '';
+                    feedbackEl.innerHTML = '';
+                    answerZone.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+                    letterBank.querySelectorAll('.letter-btn').forEach(btn => {
+                        btn.disabled = false;
+                        btn.style.opacity = '1';
+                    });
+                });
+
+                // Fungsi untuk semak jawapan
+                function checkAnswer() {
+                    const currentAnswer = answerZone.textContent;
+                    // Semak hanya jika panjang jawapan sudah mencukupi
+                    if (currentAnswer.length === answer.length) {
+                        if (currentAnswer === answer) {
+                            feedbackEl.innerHTML = '<span class="text-green-600 font-semibold">صَحِيح (Betul!)</span>';
+                            answerZone.classList.add('border-green-500', 'bg-green-50');
+                            answerZone.classList.remove('border-red-500', 'bg-red-50');
+                        } else {
+                            feedbackEl.innerHTML = `<span class="text-red-600 font-semibold">خَطَأ (Salah). Cuba lagi!</span>`;
+                            answerZone.classList.add('border-red-500', 'bg-red-50');
+                            answerZone.classList.remove('border-green-500', 'bg-green-50');
+                        }
+                    } else {
+                        // Belum siap, bersihkan maklum balas
+                        feedbackEl.innerHTML = '';
+                        answerZone.classList.remove('border-green-500', 'bg-green-50', 'border-red-500', 'bg-red-50');
+                    }
+                }
+            });
+        }
+        
+        // PERMAINAN 4: Multiple Choice (Unit 4: Kenegaraan)
+        function buildMCQGame(container, words) {
+            container.innerHTML = '<h3 class="text-xl font-semibold text-center mb-4">Latih Tubi: Aneka Pilihan</h3>';
+            const gameArea = document.createElement('div');
+            gameArea.className = 'space-y-6';
+
+            const gameWords = shuffleArray([...words]).slice(0, 10); // DIUBAH: Ambil 10 soalan
+
+            gameWords.forEach(word => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'mcq-card p-4 border rounded-lg bg-white';
+                
+                // Cipta 3 pilihan jawapan (1 betul, 2 salah)
+                let options = [word];
+                let wrongWords = shuffleArray([...words].filter(w => w.ar !== word.ar));
+                options.push(wrongWords[0]);
+                options.push(wrongWords[1]);
+                shuffleArray(options);
+
+                let optionsHtml = '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">';
+                options.forEach(opt => {
+                    optionsHtml += `
+                        <button class="option-btn p-3 border-2 border-gray-300 rounded-lg font-semibold hover:border-blue-400" data-correct="${opt.ar === word.ar}">
+                            ${opt.ms}
+                        </button>
+                    `;
+                });
+                optionsHtml += '</div>';
+
+                questionDiv.innerHTML = `
+                    <p class="text-center text-3xl font-bold mb-4" dir="rtl">${word.ar}</p>
+                    <p class="text-center text-lg">Apakah maksud perkataan di atas?</p>
+                    ${optionsHtml}
+                `;
+                gameArea.appendChild(questionDiv);
+            });
+            container.appendChild(gameArea);
+            
+            gameArea.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const parentCard = e.target.closest('.mcq-card');
+                    // Nyahaktifkan semua butang dalam kad ini
+                    parentCard.querySelectorAll('.option-btn').forEach(b => {
+                        b.disabled = true;
+                        b.classList.remove('hover:border-blue-400');
+                        if (b.dataset.correct === 'true') {
+                            b.classList.add('bg-green-100', 'border-green-500'); // Tunjuk jawapan betul
+                        }
+                    });
+                    // Tandakan pilihan pengguna
+                    if (e.target.dataset.correct === 'false') {
+                        e.target.classList.add('bg-red-100', 'border-red-500'); // Pilihan salah
+                    }
+                });
+            });
+        }
+
+        // --- (5) FUNGSI UNTUK UJIAN AKHIR (Google Sheets) ---
+        
+        function buildQuizSection() {
+            const container = document.getElementById('quiz-content');
+            container.innerHTML = `
+                <div id="student-form" class="max-w-lg mx-auto">
+                    <p class="text-center text-gray-700 mb-4">Sila isi maklumat anda sebelum memulakan ujian.</p>
+                    <div class="mb-4">
+                        <label for="namaPenuh" class="block text-sm font-medium text-gray-700 mb-1">Nama Penuh</label>
+                        <input type="text" id="namaPenuh" class="w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="namaSekolah" class="block text-sm font-medium text-gray-700 mb-1">Nama Sekolah</label>
+                        <input type="text" id="namaSekolah" class="w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                    <button id="start-quiz-btn" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700">
+                        Mula Ujian
+                    </button>
+                </div>
+                
+                <div id="quiz-proper" class="hidden">
+                    <!-- Soalan kuiz akan dimuatkan di sini -->
+                </div>
+
+                <div id="quiz-results" class="hidden text-center">
+                    <h3 class="text-2xl font-bold mb-4">Keputusan Ujian</h3>
+                    <div id="score-summary" class="text-lg space-y-2 mb-6"></div>
+                    <p id="google-sheet-status" class="text-gray-600">Menghantar markah anda...</p>
+                </div>
+            `;
+
+            document.getElementById('start-quiz-btn').addEventListener('click', startQuiz);
+        }
+
+        function startQuiz() {
+            const name = document.getElementById('namaPenuh').value;
+            const school = document.getElementById('namaSekolah').value;
+
+            if (!name || !school) {
+                alert("Sila isi Nama Penuh dan Nama Sekolah.");
+                return;
+            }
+
+            document.getElementById('student-form').classList.add('hidden');
+            const quizContainer = document.getElementById('quiz-proper');
+            quizContainer.classList.remove('hidden');
+            quizContainer.innerHTML = '<form id="quiz-form" class="space-y-6"></form>';
+            const form = document.getElementById('quiz-form');
+
+            let questionNumber = 1;
+
+            // Definisikan perkataan kuiz yang spesifik
+            const quizWords = {
+                unit1: ["مِشْطٌ", "صَابُونٌ", "دَلْوٌ", "مَغْسَلَةٌ"],
+                unit2: ["شُرْطِيٌّ", "طَبِيبٌ", "مُمَرِّضَةٌ", "طَيَّارٌ"],
+                unit3: ["سَيَّارَةٌ", "حَافِلَةٌ", "شَاحِنَةٌ", "قِطَARٌ"],
+                unit4: ["عَلَمٌ", "صِينِيٌّ", "مَلِكٌ", "رَئِيسُ الوُزَرَاءِ"]
+            };
+
+            // Bina soalan dari setiap unit
+            ['unit1', 'unit2', 'unit3', 'unit4'].forEach(unitId => {
+                const unitData = allData[unitId];
+                // DIUBAH: Gunakan senarai perkataan yang spesifik
+                const wordsToTest = quizWords[unitId];
+                
+                // Ambil data penuh untuk perkataan yang dipilih
+                const questions = wordsToTest.map(arabWord => {
+                    return unitData.words.find(w => w.ar === arabWord);
+                }).filter(Boolean); // .filter(Boolean) untuk buang jika ada 'undefined'
+
+                // Rawakkan susunan soalan yang spesifik ini
+                shuffleArray(questions); 
+
+                form.innerHTML += `<h3 class="text-xl font-semibold text-center bg-gray-100 p-2 rounded-md" dir="rtl">${unitData.title}</h3>`;
+                
+                questions.forEach(word => {
+                    // Cipta 3 pilihan jawapan (1 betul, 2 salah) - dalam Bahasa Melayu
+                    let options = [{ ms: word.ms, correct: true }]; // Pilihan yang betul
+                    
+                    // Ambil 2 terjemahan salah dari unit yang sama
+                    let wrongWords = shuffleArray([...unitData.words].filter(w => w.ar !== word.ar));
+                    options.push({ ms: wrongWords[0].ms, correct: false });
+                    options.push({ ms: wrongWords[1].ms, correct: false });
+                    
+                    shuffleArray(options); // Rawakkan pilihan jawapan
+
+                    let optionsHtml = '<div class="flex flex-col space-y-2 mt-2">'; // dir="rtl" tidak diperlukan di sini
+                    options.forEach(opt => {
+                        optionsHtml += `
+                            <label class="block p-3 border border-gray-200 rounded-md hover:bg-gray-50">
+                                <input type="radio" name="q${questionNumber}" value="${opt.correct}" data-unit="${unitId}" required>
+                                <span class="ml-3 text-lg">${opt.ms}</span>
+                            </label>
+                        `;
+                    });
+                    optionsHtml += '</div>';
+
+                    form.innerHTML += `
+                        <fieldset class="p-4 border rounded-lg bg-white">
+                            <legend class="font-semibold text-lg mb-2">${questionNumber}. Apakah maksud bagi perkataan <strong class="text-2xl text-blue-800" dir="rtl">${word.ar}</strong> ?
+                            </legend>
+                            ${optionsHtml}
+                        </fieldset>
+                    `;
+                    questionNumber++;
+                });
+            });
+
+            form.innerHTML += `
+                <button type="submit" class="w-full bg-green-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-green-700 text-lg">
+                    Hantar Jawapan
+                </button>
+            `;
+
+            form.addEventListener('submit', submitQuiz);
+        }
+
+        async function submitQuiz(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('namaPenuh').value;
+            const school = document.getElementById('namaSekolah').value;
+            
+            // Kira markah
+            let scores = { unit1: 0, unit2: 0, unit3: 0, unit4: 0 };
+            let totalCorrect = 0;
+            const totalQuestionsPerUnit = 4; // DIUBAH: 4 soalan per unit
+
+            const inputs = e.target.querySelectorAll('input[type="radio"]:checked');
+            inputs.forEach(input => {
+                const unit = input.dataset.unit;
+                if (input.value === 'true') {
+                    scores[unit]++;
+                    totalCorrect++;
+                }
+            });
+
+            // Papar keputusan
+            document.getElementById('quiz-proper').classList.add('hidden');
+            const resultsContainer = document.getElementById('quiz-results');
+            resultsContainer.classList.remove('hidden');
+
+            const scoreSummary = document.getElementById('score-summary');
+            scoreSummary.innerHTML = `
+                <p>Nama: <strong>${name}</strong></p>
+                <p>Sekolah: <strong>${school}</strong></p>
+                <hr class="my-2">
+                <p>Unit 1 (Kebersihan): <strong>${scores.unit1} / ${totalQuestionsPerUnit}</strong></p>
+                <p>Unit 2 (Pekerjaan): <strong>${scores.unit2} / ${totalQuestionsPerUnit}</strong></p>
+                <p>Unit 3 (Kenderaan): <strong>${scores.unit3} / ${totalQuestionsPerUnit}</strong></p>
+                <p>Unit 4 (Kenegaraan): <strong>${scores.unit4} / ${totalQuestionsPerUnit}</strong></p>
+                <hr class="my-2">
+                <p class="text-xl font-bold">Jumlah Markah: <strong>${totalCorrect} / ${totalQuestionsPerUnit * 4}</strong></p>
+            `;
+
+            // Hantar ke Google Sheets
+            const statusEl = document.getElementById('google-sheet-status');
+            if (GOOGLE_SHEET_WEB_APP_URL === "YOUR_WEB_APP_URL_GOES_HERE") {
+                statusEl.innerHTML = "<strong>Peringatan:</strong> Sila konfigurasikan URL Google Sheets anda (rujuk fail panduan) untuk menyimpan markah.";
+                statusEl.classList.add('text-red-600');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append("Timestamp", new Date().toLocaleString("ms-MY"));
+            formData.append("Nama", name);
+            formData.append("Sekolah", school);
+            formData.append("SkorUnit1", `${scores.unit1}/${totalQuestionsPerUnit}`);
+            formData.append("SkorUnit2", `${scores.unit2}/${totalQuestionsPerUnit}`);
+            formData.append("SkorUnit3", `${scores.unit3}/${totalQuestionsPerUnit}`);
+            formData.append("SkorUnit4", `${scores.unit4}/${totalQuestionsPerUnit}`);
+            formData.append("JumlahSkor", `${totalCorrect}/${totalQuestionsPerUnit * 4}`);
+
+            try {
+                const response = await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (result.result === "success") {
+                    statusEl.innerHTML = "Markah anda telah berjaya direkodkan!";
+                    statusEl.classList.add('text-green-600');
+                } else {
+                    throw new Error(result.message || 'Unknown error');
+                }
+            } catch (error) {
+                console.error("Error submitting to Google Sheet:", error);
+                statusEl.innerHTML = `Gagal menghantar markah. Sila pastikan URL Web App anda betul dan mempunyai kebenaran.`;
+                statusEl.classList.add('text-red-600');
+            }
+        }
+
+        // --- FUNGSI BARU UNTUK PAPAN MARKAH ---
+        async function loadScoreboard() {
+            const container = document.getElementById('scoreboard-table-container');
+            const loadingEl = document.getElementById('scoreboard-loading');
+            const errorEl = document.getElementById('scoreboard-error');
+            const loadBtn = document.getElementById('load-scores-btn');
+
+            loadingEl.classList.remove('hidden');
+            loadBtn.disabled = true;
+            container.classList.add('hidden');
+            errorEl.classList.add('hidden');
+
+            if (GOOGLE_SHEET_WEB_APP_URL === "https://script.google.com/macros/s/AKfycbyy0w2T1YNrWRtSypmKBk_12cIKJ2LKaVwy4VA1Xbr-POhJli7-sJCNFzJvZQxKP9C8pA/exec") {
+                errorEl.innerHTML = "<strong>Peringatan:</strong> Sila konfigurasikan URL Google Sheets anda (rujuk fail panduan) untuk memaparkan markah.";
+                errorEl.classList.remove('hidden');
+                loadingEl.classList.add('hidden');
+                loadBtn.disabled = false;
+                return;
+            }
+
+            try {
+                // Hantar GET request ke URL yang sama
+                const response = await fetch(GOOGLE_SHEET_WEB_APP_URL);
+                if (!response.ok) {
+                    throw new Error(`Gagal memuatkan data: ${response.statusText}`);
+                }
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                
+                if (data.length === 0) {
+                    container.innerHTML = `<p class="text-gray-600">Tiada markah direkodkan lagi.</p>`;
+                } else {
+                    // Bina jadual
+                    let tableHtml = `
+                        <table class="min-w-full w-full max-w-4xl mx-auto border-collapse border border-gray-300">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="border border-gray-300 p-3 text-sm font-semibold text-gray-600">#</th>
+                                    <th class="border border-gray-300 p-3 text-sm font-semibold text-gray-600 text-left">Nama</th>
+                                    <th class="border border-gray-300 p-3 text-sm font-semibold text-gray-600 text-left">Sekolah</th>
+                                    <th class="border border-gray-300 p-3 text-sm font-semibold text-gray-600">Markah Penuh</th>
+                                    <th class="border border-gray-300 p-3 text-sm font-semibold text-gray-600 text-left">Tarikh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                    `;
+                    // data.slice(0, 20) -> Hadkan kepada 20 markah tertinggi
+                    data.slice(0, 20).forEach((row, index) => {
+                        tableHtml += `
+                            <tr class="bg-white hover:bg-gray-50">
+                                <td class="border-b border-gray-200 p-3 text-center font-bold">${index + 1}</td>
+                                <td class="border-b border-gray-200 p-3">${row.Nama || ''}</td>
+                                <td class="border-b border-gray-200 p-3">${row.Sekolah || ''}</td>
+                                <td class="border-b border-gray-200 p-3 text-center font-semibold text-blue-700">${row.JumlahSkor || '0/0'}</td>
+                                <td class="border-b border-gray-200 p-3 text-sm text-gray-500">${row.Timestamp || ''}</td>
+                            </tr>
+                        `;
+                    });
+                    tableHtml += `</tbody></table>`;
+                    container.innerHTML = tableHtml;
+                }
+
+                container.classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Error loading scoreboard:", error);
+                errorEl.innerHTML = `Gagal memuatkan markah. Sila pastikan anda telah deploy versi skrip Google Sheet yang terkini (rujuk panduan) dan tetapkan kebenaran kepada "Anyone". <br><small>${error.message}</small>`;
+                errorEl.classList.remove('hidden');
+            } finally {
+                loadingEl.classList.add('hidden');
+                loadBtn.disabled = false;
+            }
+        }
+
+
+        // --- (6) FUNGSI PERMULAAN (Initialization) ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Pasang event listener untuk tab utama
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.dataset.target;
+
+                    // Kemaskini butang aktif
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Papar seksyen yang betul
+                    document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // Bina kandungan untuk setiap unit
+            buildUnitContent('unit1');
+            buildUnitContent('unit2');
+            buildUnitContent('unit3');
+            buildUnitContent('unit4');
+            
+            // Bina seksyen kuiz
+            buildQuizSection();
+
+            // TAMBAH: Event listener untuk butang muat papan markah
+            document.getElementById('load-scores-btn').addEventListener('click', loadScoreboard);
+        });
+    </script>
+</body>
+</html>
+
+
+
