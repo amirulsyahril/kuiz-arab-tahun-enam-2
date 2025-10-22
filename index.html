@@ -276,7 +276,7 @@
 
         // --- (2) TETAPAN UNTUK GOOGLE SHEETS ---
         // PENTING: Anda perlu gantikan "YOUR_WEB_APP_URL" dengan URL anda sendiri dari Panduan.
-        const GOOGLE_SHEET_WEB_APP_URL = "YOUR_WEB_APP_URL_GOES_HERE";
+        const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxllA58j3eqdbc0LLsnPXY_2bpMUisBdVLhcbiIIPcxvsjNP8WqYfBpBfeRjgStWOzMQw/exec";
 
         // Fungsi untuk rawak (shuffle) tatasusunan
         function shuffleArray(array) {
@@ -875,7 +875,7 @@
             container.classList.add('hidden');
             errorEl.classList.add('hidden');
 
-            if (GOOGLE_SHEET_WEB_APP_URL === "https://script.google.com/macros/s/AKfycbyy0w2T1YNrWRtSypmKBk_12cIKJ2LKaVwy4VA1Xbr-POhJli7-sJCNFzJvZQxKP9C8pA/exec") {
+            if (GOOGLE_SHEET_WEB_APP_URL === "YOUR_WEB_APP_URL_GOES_HERE") {
                 errorEl.innerHTML = "<strong>Peringatan:</strong> Sila konfigurasikan URL Google Sheets anda (rujuk fail panduan) untuk memaparkan markah.";
                 errorEl.classList.remove('hidden');
                 loadingEl.classList.add('hidden');
